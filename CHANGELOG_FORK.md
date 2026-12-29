@@ -1,9 +1,38 @@
 # 冬季救援 0.7.0 社区修改版：更新说明
 
-基于 [TeamMoeg 的《冬季救援》](https://github.com/TeamMoegMC/TheWinterRescue) 0.7.0 开发版（2026-12-29 的 `1.20` 分支和 FrostedHeart `master`）。
+基于 [TeamMoeg 的《冬季救援》](https://github.com/TeamMoegMC/TheWinterRescue) 0.7.0 开发版。
 这是非官方修改版，和 TeamMoeg 无关。**遇到问题请到本仓库反馈，不要去打扰原作者。**
 
-源码：[整合包](https://github.com/Stardust-minus/TheWinterRescue)、[FrostedHeart](https://github.com/Stardust-minus/FrostedHeart)。
+源码：[整合包](https://github.com/Stardust-minus/TheWinterRescue)、[FrostedHeart](https://github.com/Stardust-minus/FrostedHeart)、[TWR Native](https://github.com/Stardust-minus/TWRNative)。
+
+## 0.7.0-fork.2
+
+这一版用原生模组 **TWR Native** 取代了 KubeJS，并同步了上游 2026-12-29 的更新。
+
+### 从 fork.1 升级必看
+
+- **请用启动器新建一个实例导入，不要覆盖旧实例。** 旧的 `kubejs` 文件夹和 KubeJS 系列模组如果留着，一些方块的掉落会翻倍。
+- 旧存档可以直接用，物品编号没有变。打开前先备份。
+- 服务端也要换：加上 TWR Native，去掉 KubeJS、Rhino、KubeJS Create、KubeJS Immersive Engineering 和 LootJS，删掉 `kubejs` 文件夹。详见 [docs/native-mod.md](docs/native-mod.md)。
+
+### 改用 TWR Native 的好处
+
+- **炖汤和炒菜配方不再随机消失。** 用 KubeJS 时，有时启动后会少 1 到 3 条，要 `/reload` 才恢复。
+- 服务端内存从约 3.7 GB 降到 3.2 GB，重载略快。游玩时的流畅度没有变化。
+- 配方、标签、掉落等 15 类数据和 KubeJS 版逐条对比过，没有未解释的差异。
+
+少了一个小功能：开着 F3+H 时按住 Shift，不再列出物品标签。
+
+### 来自上游的更新
+
+- **矿脉**：主世界新增大型矿脉，平均约 2000 格一处，只在新区块生成。
+- **勘探工具**：勘探镐会告诉你最近的矿脉有多远，地质锤在近处用粒子指出方向。以前“附近有什么矿”的扫描方式没有了。
+- **城镇矿井**：可以开采矿脉，同一矿脉共享储量；矿井界面显示坐标。
+- **树苗**：只有一格高时不再分叉，提前成熟的概率略低；提示里会说明温度和产量。
+- 剧情选择时可以聊天；营养值改用横条显示；测温时暂停暴风雪提醒。
+- 补充了几处任务说明，剧情日志的默认按键更正为 J。
+
+矿脉和新的勘探工具是上游当天刚加的，作者还没有在游戏里完整试过，遇到怪事请反馈。
 
 ## 0.7.0-fork.1
 
@@ -81,6 +110,7 @@
 ### 已知问题
 
 - 副手盾牌偶尔消失（上游 #150）还没找到原因。
+- 炖汤和炒菜配方偶尔在启动后少 1 到 3 条，执行 `/reload` 可以恢复。fork.2 已解决。
 - 装了 Radium 的专用服务端，启动时会记录约两百条“加载客户端类”的提示，不影响运行。
 
 ### 许可
