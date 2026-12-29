@@ -7,7 +7,7 @@
 
 ## 群系分布不是固定百分比
 
-[normal.json](../../kubejs/data/minecraft/worldgen/world_preset/normal.json) 的 `biome_source.biomes` 按 temperature、humidity、continentalness、erosion、weirdness、depth、offset 参与最近参数匹配。参数长度不能换算为世界覆盖率；temperature 不是摄氏度，depth 不是 Y 坐标。
+[normal.json](../../../TWRNative/src/main/pack/data/minecraft/worldgen/world_preset/normal.json) 的 `biome_source.biomes` 按 temperature、humidity、continentalness、erosion、weirdness、depth、offset 参与最近参数匹配。参数长度不能换算为世界覆盖率；temperature 不是摄氏度，depth 不是 Y 坐标。
 
 | 群系 | 参数示例，不能替代完整表 |
 |---|---|
@@ -19,13 +19,13 @@
 
 ## 空腔尺度
 
-[biome_excavation_density](../../kubejs/data/the_winter_rescue/worldgen/density_function/overworld/biome_excavation_density.json) 根据高度与 `depth_agnostic_biome_selector` 选择特殊挖掘，组合 [glacial_fungus_caves_spline](../../kubejs/data/the_winter_rescue/worldgen/density_function/overworld/glacial_fungus_caves_spline.json) 的气候遮罩及 [gf_caves/rift](../../kubejs/data/the_winter_rescue/worldgen/density_function/overworld/gf_caves/rift.json)。Y>=128 不启用这一路挖掘；rift 的有效形状分支在 `38 <= Y < 120`，不是所有地下洞穴都只在此高度生成。
+[biome_excavation_density](../../../TWRNative/src/main/pack/data/the_winter_rescue/worldgen/density_function/overworld/biome_excavation_density.json) 根据高度与 `depth_agnostic_biome_selector` 选择特殊挖掘，组合 [glacial_fungus_caves_spline](../../../TWRNative/src/main/pack/data/the_winter_rescue/worldgen/density_function/overworld/glacial_fungus_caves_spline.json) 的气候遮罩及 [gf_caves/rift](../../../TWRNative/src/main/pack/data/the_winter_rescue/worldgen/density_function/overworld/gf_caves/rift.json)。Y>=128 不启用这一路挖掘；rift 的有效形状分支在 `38 <= Y < 120`，不是所有地下洞穴都只在此高度生成。
 
 rift 读取 `rift_mask` 噪声，`xz_scale=0.05`、`y_scale=0`；阈值、倍率及高度渐变共同决定形状。噪声尺度控制特征空间尺度，阈值影响挖掘带宽，不能认定某个参数翻倍就使洞厅体积翻倍。扩张群系范围、扩大空腔、增加装饰是三种独立改动。
 
 ## wide_cave
 
-[wide_cave.json](../../kubejs/data/the_winter_rescue/worldgen/configured_carver/wide_cave.json) 使用原版 `minecraft:cave`。本次遍历 51 个群系定义，引用 `the_winter_rescue:wide_cave` 的只有 [热液矿床](../../kubejs/data/the_winter_rescue/worldgen/biome/hydrothermal_deposits.json) 与 [岩浆矿床](../../kubejs/data/the_winter_rescue/worldgen/biome/magmatic_deposits.json)。[真菌洞穴](../../kubejs/data/the_winter_rescue/worldgen/biome/mycelium_caves.json) 和 [冰霜洞穴](../../kubejs/data/the_winter_rescue/worldgen/biome/ice_caves.json) 只引用 minecraft:cave、minecraft:canyon。
+[wide_cave.json](../../../TWRNative/src/main/pack/data/the_winter_rescue/worldgen/configured_carver/wide_cave.json) 使用原版 `minecraft:cave`。本次遍历 51 个群系定义，引用 `the_winter_rescue:wide_cave` 的只有 [热液矿床](../../../TWRNative/src/main/pack/data/the_winter_rescue/worldgen/biome/hydrothermal_deposits.json) 与 [岩浆矿床](../../../TWRNative/src/main/pack/data/the_winter_rescue/worldgen/biome/magmatic_deposits.json)。[真菌洞穴](../../../TWRNative/src/main/pack/data/the_winter_rescue/worldgen/biome/mycelium_caves.json) 和 [冰霜洞穴](../../../TWRNative/src/main/pack/data/the_winter_rescue/worldgen/biome/ice_caves.json) 只引用 minecraft:cave、minecraft:canyon。
 
 | 字段 | 当前值 | 解释 |
 |---|---|---|

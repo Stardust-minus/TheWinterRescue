@@ -38,6 +38,16 @@ The core mechanism of The Winter Rescue is temperature: this includes natural te
 - [CurseForge Project](https://curseforge.com/minecraft/modpacks/the-winter-rescue)
 - [MCMOD release page](https://www.mcmod.cn/modpack/273.html)
 
+### This branch: TWR Native instead of KubeJS
+
+This branch has no `kubejs/` folder. Its content now ships in the TWR Native mod. Installing it means:
+
+- Add `twr_native-1.20.1-<version>.jar` on both client and server.
+- Remove KubeJS, Rhino, KubeJS Create, KubeJS Immersive Engineering, LootJS and PonderJS.
+- When upgrading, delete the old `kubejs/` folder from the game directory.
+
+Details: [docs/native-mod.md](docs/native-mod.md) (Chinese).
+
 ## Join Community
 
 - [Official Wiki (Chinese Version)](https://wiki.teammoeg.com/)
@@ -58,7 +68,7 @@ Join our discord and go to channel twr-official-server and twr-official-server-v
 - Offical Chinese Server: Join QQ Group: 894071469 for detail and download special pack for our server.
 
 ## Wanna Contribute to Translations?
-Our language files are located in [kubejs/assets/](https://github.com/TeamMoegMC/TheWinterRescue/tree/master/kubejs/assets), feel free to make contributions. We suggest read [this](https://github.com/TeamMoegMC/TheWinterRescue/tree/master/kubejs/README.md) first.
+On this branch the language files live in the TWR Native repository under `src/main/pack/assets/`; upstream keeps them in [kubejs/assets/](https://github.com/TeamMoegMC/TheWinterRescue/tree/master/kubejs/assets). Feel free to make contributions. We suggest read [this](https://github.com/TeamMoegMC/TheWinterRescue/tree/master/kubejs/README.md) first.
 
 Update: We now have a [Crowdin](https://crowdin.com/project/the-winter-rescue) project to facilitate translation. 
 

@@ -2,10 +2,11 @@
 import argparse
 from copy import deepcopy
 import json
+import os
 from pathlib import Path
 
 PACK = Path(__file__).resolve().parents[3]
-DATA = PACK / "kubejs/data"
+DATA = Path(os.environ.get("TWR_NATIVE", PACK.parent / "TWRNative")) / "src/main/pack/data"
 AUTHORED = Path(__file__).resolve().parent
 REGIONS = "the_winter_rescue:deposits/regions"
 SETTINGS = "the_winter_rescue:regional_overworld"

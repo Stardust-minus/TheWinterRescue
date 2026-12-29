@@ -13,7 +13,7 @@
 
 ## 当前七组自定义结构
 
-以下结构 ID 均以 `the_winter_rescue:` 为前缀。配置入口见 [structure](../../kubejs/data/the_winter_rescue/worldgen/structure) 与 [structure_set](../../kubejs/data/the_winter_rescue/worldgen/structure_set)。
+以下结构 ID 均以 `the_winter_rescue:` 为前缀。配置入口见 [structure](../../../TWRNative/src/main/pack/data/the_winter_rescue/worldgen/structure) 与 [structure_set](../../../TWRNative/src/main/pack/data/the_winter_rescue/worldgen/structure_set)。
 
 | ID | spacing / separation（区块） | salt | 群系约束 | 起点高度偏移 | terrain_adaptation |
 |---|---|---:|---|---:|---|
@@ -25,7 +25,7 @@
 | observatory | 10 / 8 | 92019 | the_winter_rescue:nature/slabback_massif | -1 | beard_thin |
 | wireless_power_relay_station | 68 / 16 | 92020 | #the_winter_rescue:has_structure/snow_rooms | -4 | none |
 
-雪屋没有单独的结构集。它和原版 `minecraft:igloo` 一起放在覆盖后的 [minecraft:igloos](../../kubejs/data/minecraft/worldgen/structure_set/igloos.json) 里，权重各 1，每格最多生成其中一种。
+雪屋没有单独的结构集。它和原版 `minecraft:igloo` 一起放在覆盖后的 [minecraft:igloos](../../../TWRNative/src/main/pack/data/minecraft/worldgen/structure_set/igloos.json) 里，权重各 1，每格最多生成其中一种。
 
 spacing 与 separation 的差是候选点在每格内的随机范围。差值小时候选点集中在格子一角，世界原点附近每次都会有一座。中继站原为 48 / 32，不计群系时离原点 400 格内必有一座，改为 68 / 16 后约为 27%。
 
@@ -37,7 +37,7 @@ spacing 与 separation 的差是候选点在每格内的随机范围。差值小
 
 ## 群系资格与覆盖
 
-TWR 自定义 [has_structure 标签](../../kubejs/data/the_winter_rescue/tags/worldgen/biome/has_structure) 控制结构能出现在哪些群系：
+TWR 自定义 [has_structure 标签](../../../TWRNative/src/main/pack/data/the_winter_rescue/tags/worldgen/biome/has_structure) 控制结构能出现在哪些群系：
 
 - beach 列出 snowy_beach 与 the_winter_rescue:tidewater_glacier。
 - whale 还覆盖 stony_shore、frozen_ocean、deep_frozen_ocean 和 ice_cap。
@@ -45,19 +45,19 @@ TWR 自定义 [has_structure 标签](../../kubejs/data/the_winter_rescue/tags/wo
 - snow_rooms 包含雪坡、冰刺、雪原及若干冰川/森林；中继站复用同一标签。
 - stone 文件为 `replace=false` 且 values 为空：本仓库没有在此添加候选群系。其他资源包可继续合并，不能仅因结构和模板存在就断言自然生成正常。
 
-原版 [has_structure 标签覆盖](../../kubejs/data/minecraft/tags/worldgen/biome/has_structure) 与 TWR 标签不是同一个资源。例如 village_plains、village_snowy 当前 `replace=true` 且 values 为空，而 village_taiga 为显式群系列表；这是本包对这些原版结构资格的覆盖，不能据此宣称所有村庄都禁用。最终集合仍需考虑其他更高优先级数据包。igloo 也有独立显式列表。
+原版 [has_structure 标签覆盖](../../../TWRNative/src/main/pack/data/minecraft/tags/worldgen/biome/has_structure) 与 TWR 标签不是同一个资源。例如 village_plains、village_snowy 当前 `replace=true` 且 values 为空，而 village_taiga 为显式群系列表；这是本包对这些原版结构资格的覆盖，不能据此宣称所有村庄都禁用。最终集合仍需考虑其他更高优先级数据包。igloo 也有独立显式列表。
 
 标签中的资源 ID 要按原文核对，不能将 `the_winter_rescue:tidewater_glacier` 和 `the_winter_rescue:nature/tidewater_glacier` 自动视作同一个群系。本文核对了引用字符串，不宣称所有标签在完整安装环境均已成功解析；启动日志和生效标签仍需运行验证。
 
 ## 模板池、材料和权重
 
-[自定义模板池](../../kubejs/data/the_winter_rescue/worldgen/template_pool) 均使用 `fallback=minecraft:empty`；当前列出的元素使用 rigid 投影与 minecraft:empty 处理器。没有配置处理器不表示模板本身没有残破、冰雪或方块实体，实际内容在 NBT 中。
+[自定义模板池](../../../TWRNative/src/main/pack/data/the_winter_rescue/worldgen/template_pool) 均使用 `fallback=minecraft:empty`；当前列出的元素使用 rigid 投影与 minecraft:empty 处理器。没有配置处理器不表示模板本身没有残破、冰雪或方块实体，实际内容在 NBT 中。
 
 - 灯塔：两种废弃模板，各 weight=1。
 - 雪屋：三种模板，各 weight=1。
 - 木屋：九种模板，各 weight=1；石屋：一种模板。
 - 鲸体/鲸骨：七种模板，依次权重 1、2、1、1、2、3、4，合计 14；严重破损鲸骨条目权重 4，不代表世界上 4/14 的区块生成鲸骨。
-- 观测站、中继站各使用一份 `frostedheart:relic/...` NBT，来自 [FH relic 资源](../../../FrostedHeart/src/main/resources/data/frostedheart/structures/relic)。其他 TWR 池引用的 NBT 在 [整合包 structures](../../kubejs/data/the_winter_rescue/structures)。
+- 观测站、中继站各使用一份 `frostedheart:relic/...` NBT，来自 [FH relic 资源](../../../FrostedHeart/src/main/resources/data/frostedheart/structures/relic)。其他 TWR 池引用的 NBT 在 [整合包 structures](../../../TWRNative/src/main/pack/data/the_winter_rescue/structures)。
 
 池权重只控制该池选择，不改变结构集的候选频率。生成概率和模板变体比例必须分开调。
 
@@ -65,13 +65,13 @@ TWR 自定义 [has_structure 标签](../../kubejs/data/the_winter_rescue/tags/wo
 
 ### 灯塔和中继站的锈蚀金属板
 
-两份[废弃灯塔模板](../../kubejs/data/the_winter_rescue/structures/lighthouse)中，`lighthouse_abd_l` 有 427 格金属板整块，`lighthouse_abd_m` 有 246 格。FH 的 `frostedheart:relic/wireless_power_relay_station` 有 160 格。三份模板都使用 `FHBlocks.rustedSheetmetal` 注册的 `frostedheart:rusted_sheetmetal` 和 `frostedheart:heavily_rusted_sheetmetal`。整合包需配套包含这两个方块和新版中继站模板的 FH。金属板台阶（含双层）保留原方块和状态。
+两份[废弃灯塔模板](../../../TWRNative/src/main/pack/data/the_winter_rescue/structures/lighthouse)中，`lighthouse_abd_l` 有 427 格金属板整块，`lighthouse_abd_m` 有 246 格。FH 的 `frostedheart:relic/wireless_power_relay_station` 有 160 格。三份模板都使用 `FHBlocks.rustedSheetmetal` 注册的 `frostedheart:rusted_sheetmetal` 和 `frostedheart:heavily_rusted_sheetmetal`。整合包需配套包含这两个方块和新版中继站模板的 FH。金属板台阶（含双层）保留原方块和状态。
 
 每份 NBT 在制作时逐格等概率分配锈蚀程度，`palettes` 中的第二套调色板将两级锈蚀互换。原版 `StructurePlaceSettings.getRandomPalette` 根据放置原点等概率选择其中一套，同一模板在同一原点的分布固定。已生成的建筑保持原状。
 
 ## 原版建筑覆盖与多方块蓝图
 
-本包覆盖六份 [village 模板池](../../kubejs/data/minecraft/worldgen/template_pool/village)：雪原 houses/僵尸 houses 各 27 条，针叶林 houses 24、僵尸 houses 23、decor 11、僵尸 decor 8。这些修改房屋/装饰候选，村庄自然出现仍取决于对应结构、结构集和群系资格。
+本包覆盖六份 [village 模板池](../../../TWRNative/src/main/pack/data/minecraft/worldgen/template_pool/village)：雪原 houses/僵尸 houses 各 27 条，针叶林 houses 24、僵尸 houses 23、decor 11、僵尸 decor 8。这些修改房屋/装饰候选，村庄自然出现仍取决于对应结构、结构集和群系资格。
 
 此外覆盖原版 igloo/top、igloo/bottom 及掠夺者前哨站帐篷 NBT，并有村庄箱子战利品数据；建筑外形、自然频率、箱子物品是独立层。
 

@@ -7,7 +7,7 @@
 
 ## 放置概率与中心
 
-输入由 [placement.json](../../Scripts/worldgen/deposits/placement.json) 和 [hydrothermal_deposits profile](../../Scripts/worldgen/deposits/profiles/hydrothermal_deposits.json) 提供，正式 [regions.json](../../kubejs/data/the_winter_rescue/worldgen/density_function/deposits/regions.json) 消费这些参数。
+输入由 [placement.json](../../Scripts/worldgen/deposits/placement.json) 和 [hydrothermal_deposits profile](../../Scripts/worldgen/deposits/profiles/hydrothermal_deposits.json) 提供，正式 [regions.json](../../../TWRNative/src/main/pack/data/the_winter_rescue/worldgen/density_function/deposits/regions.json) 消费这些参数。
 
 | 配置 | 当前值 | 单位/含义 |
 |---|---|---|

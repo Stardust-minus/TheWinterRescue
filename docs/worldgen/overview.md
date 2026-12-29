@@ -7,9 +7,9 @@
 
 ## 正式入口
 
-[normal 世界预设](../../kubejs/data/minecraft/worldgen/world_preset/normal.json) 的主世界使用 `minecraft:noise`，`settings=the_winter_rescue:regional_overworld`，`biome_source.type=frostedheart:deposit_biomes`。其参数行继续描述普通多噪声群系，区域布局内再覆盖为 `the_winter_rescue:hydrothermal_deposits`。
+[normal 世界预设](../../../TWRNative/src/main/pack/data/minecraft/worldgen/world_preset/normal.json) 的主世界使用 `minecraft:noise`，`settings=the_winter_rescue:regional_overworld`，`biome_source.type=frostedheart:deposit_biomes`。其参数行继续描述普通多噪声群系，区域布局内再覆盖为 `the_winter_rescue:hydrothermal_deposits`。
 
-[regional_overworld](../../kubejs/data/the_winter_rescue/worldgen/noise_settings/regional_overworld.json) 由普通 [overworld](../../kubejs/data/minecraft/worldgen/noise_settings/overworld.json) 包装生成；高度范围配置 `min_y=-64`、`height=384`。
+[regional_overworld](../../../TWRNative/src/main/pack/data/the_winter_rescue/worldgen/noise_settings/regional_overworld.json) 由普通 [overworld](../../../TWRNative/src/main/pack/data/minecraft/worldgen/noise_settings/overworld.json) 包装生成；高度范围配置 `min_y=-64`、`height=384`。
 
 | noise_router 字段 | 接入 | 作用 |
 |---|---|---|
@@ -17,11 +17,11 @@
 | `final_density` | `frostedheart:deposit_terrain`，`field=density` | 在区域附近混合专用空腔形状 |
 | `fluid_level_floodedness` | 同类型，`field=floodedness` | 局部调整含水层 |
 
-基础 [twr_final_density](../../kubejs/data/the_winter_rescue/worldgen/density_function/overworld/noise_router/twr_final_density.json) 为 `min(原版 final_density + biome_addition_density, biome_excavation_density)`；专用矿床在此之后接入。一般群系挖掘、原版噪声洞穴、carver 雕刻和 feature 装饰是不同层，不能互相替代解释。
+基础 [twr_final_density](../../../TWRNative/src/main/pack/data/the_winter_rescue/worldgen/density_function/overworld/noise_router/twr_final_density.json) 为 `min(原版 final_density + biome_addition_density, biome_excavation_density)`；专用矿床在此之后接入。一般群系挖掘、原版噪声洞穴、carver 雕刻和 feature 装饰是不同层，不能互相替代解释。
 
 ## TWR 与 FH 的职责
 
-TWR 的 `kubejs/data/` 提供预设、多噪声参数、密度函数组合、装饰候选和群系挂载；FH 注册并实现自定义密度、群系源、矿床布局和冰洞 Feature。
+TWR Native 的 `src/main/pack/data/` 提供预设、多噪声参数、密度函数组合、装饰候选和群系挂载；FH 注册并实现自定义密度、群系源、矿床布局和冰洞 Feature。
 
 - [DepositBiomeSource](../../../FrostedHeart/src/main/java/com/teammoeg/frostedheart/content/world/features/deposit/DepositBiomeSource.java)：包裹原多噪声查询，布局外保留原群系。
 - [DepositRegions](../../../FrostedHeart/src/main/java/com/teammoeg/frostedheart/content/world/features/deposit/DepositRegions.java)：生成区域中心与布局。

@@ -38,8 +38,6 @@
 *.bak
 /.curseclient
 /minecraftinstance.json
-/kubejs/.idea
-/kubejs/config/probe-settings.json
 hs_err_*
 replay_*
 *.iml
@@ -104,9 +102,7 @@ __pycache__/
 *.icloud
 
 icon.png
-rhino.local.properties
 fancymenu_data/last_world.fmdata
-kubejs/assets/ponderjs_generated/lang/en_us.json
 bookmarks.ini
 installer.sh
 installer.bat
