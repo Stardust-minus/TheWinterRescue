@@ -1,9 +1,0 @@
-{
-  "replace": false,
-  "values": [
-    "minecraft:stone",
-    "minecraft:gravel",
-    "minecraft:water",
-    "minecraft:ice"
-  ]
-}

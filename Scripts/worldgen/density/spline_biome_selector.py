@@ -1,4 +1,5 @@
 import json
+import os
 from collections import Counter, defaultdict
 from copy import deepcopy
 from functools import lru_cache
@@ -1485,8 +1486,9 @@ if __name__ == "__main__":
         ignore_dims=["depth"],
         cache_type="minecraft:flat_cache"
     )
-    runtime_path = script_dir.parents[2] / (
-        "kubejs/data/the_winter_rescue/worldgen/density_function/overworld/"
+    pack_dir = script_dir.parents[2]
+    runtime_path = Path(os.environ.get("TWR_NATIVE", pack_dir.parent / "TWRNative")) / (
+        "src/main/pack/data/the_winter_rescue/worldgen/density_function/overworld/"
         "glacial_fungus_caves_spline.json"
     )
     with runtime_path.open("w", encoding="utf-8", newline="\n") as f:
