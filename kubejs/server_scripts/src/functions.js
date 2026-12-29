@@ -1,5 +1,24 @@
 //priority: 1005
 
+/**
+ * 把多条配方删除条件攒起来，flush 时合成一次 event.remove。
+ * 每次 event.remove 都要把全部配方扫一遍；在循环里逐条调用时，进世界和 /reload 的时间大半花在重复扫描上。
+ * event.remove 只作用于数据包原有的配方，不影响脚本新加的，所以放到最后一起删，结果不变。
+ */
+function removeBatch(event) {
+    let filters = []
+    return {
+        remove: (filter) => {
+            filters.push(filter)
+        },
+        flush: () => {
+            if (filters.length > 0) {
+                event.remove(filters)
+            }
+        }
+    }
+}
+
 function IEIngredient(input) {
 
     if (Array.isArray(input)) {

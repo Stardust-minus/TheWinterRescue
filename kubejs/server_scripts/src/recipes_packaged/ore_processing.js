@@ -1,4 +1,5 @@
 ServerEvents.recipes((event) => {
+    let removal = removeBatch(event)
 
     let {immersiveengineering, create, minecraft} = event.recipes
 
@@ -18,8 +19,8 @@ ServerEvents.recipes((event) => {
     ]
 
     allFurnace.forEach((recipe) => {
-		event.remove({"type":"minecraft:smelting","output":recipe.output})
-		event.remove({"type":"minecraft:blasting","output":recipe.output})
+		removal.remove({"type":"minecraft:smelting","output":recipe.output})
+		removal.remove({"type":"minecraft:blasting","output":recipe.output})
     })
     allFurnace.forEach((recipe) => {
         let map = new Map()
@@ -66,8 +67,8 @@ ServerEvents.recipes((event) => {
         "frostedheart:magnesium_ingot"
     ]
     removedSmeltingAndBlasting.forEach((result) => {
-        event.remove({ type: "minecraft:smelting", output: result })
-        event.remove({ type: "minecraft:blasting", output: result })
+        removal.remove({ type: "minecraft:smelting", output: result })
+        removal.remove({ type: "minecraft:blasting", output: result })
     })
 
     let removedBlastFurnace = [
@@ -78,7 +79,7 @@ ServerEvents.recipes((event) => {
         "immersiveengineering:ingot_uranium"
     ]
     removedBlastFurnace.forEach((result) => {
-        event.remove({ type: "immersiveengineering:blast_furnace", output: result })
+        removal.remove({ type: "immersiveengineering:blast_furnace", output: result })
     })
 
     let removedSplashing = [
@@ -90,7 +91,7 @@ ServerEvents.recipes((event) => {
 		"immersiveengineering:uranium_nugget"
     ]
     removedSplashing.forEach((result) => {
-        event.remove({ type: "create:splashing", output: result })
+        removal.remove({ type: "create:splashing", output: result })
     })
 
     // remove normal smelting
@@ -106,8 +107,8 @@ ServerEvents.recipes((event) => {
 	create.splashing([Item.of("#forge:crushed_raw_materials/iron"),Item.of("#forge:dusts/sulfur").withChance(0.5)],Ingredient.of("#forge:crushed_raw_materials/pyrite"))
 	create.splashing([Item.of("#forge:dusts/zinc_oxide"),Item.of("#forge:dusts/sulfur").withChance(0.5)],Ingredient.of("#forge:crushed_raw_materials/zinc"))
     normalSmeltingRecipes.forEach(([output, input, time, slag]) => {
-		event.remove({"type":"minecraft:smelting","output":output})
-		event.remove({"type":"minecraft:blasting","output":output})
+		removal.remove({"type":"minecraft:smelting","output":output})
+		removal.remove({"type":"minecraft:blasting","output":output})
         minecraft.smelting(output, input)
 		// minecraft.blasting(output, input)
         minecraft.blasting(output, input, 0, time*1.5)
@@ -139,8 +140,8 @@ ServerEvents.recipes((event) => {
 
     ]
     blastFurnaceRecipes.forEach(([output, input, time, slag]) => {
-		event.remove({"type":"minecraft:smelting","output":output})
-		event.remove({"type":"minecraft:blasting","output":output})
+		removal.remove({"type":"minecraft:smelting","output":output})
+		removal.remove({"type":"minecraft:blasting","output":output})
         if (slag) {
             immersiveengineering.blast_furnace(output, input, "immersiveengineering:slag")
                 .time(time)
@@ -214,4 +215,5 @@ ServerEvents.recipes((event) => {
         create.mixing([slurry, Fluid.of("water", 250)], snowblock, 30).heated();
         create.mixing([slurry, Fluid.of("water", 250)], "4x " + snowball, 30).heated();
     }
+    removal.flush()
 })

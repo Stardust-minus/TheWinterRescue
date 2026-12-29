@@ -2,6 +2,7 @@
  * For creating all standard minecraft:crafting_shaped recipes
  */
 ServerEvents.recipes((event) => {
+    let removal = removeBatch(event)
     let {kubejs} = event.recipes
 
     let changeShapedRecipes = [
@@ -1225,11 +1226,12 @@ ServerEvents.recipes((event) => {
         }
 
         // Remove old recipes
-        event.remove({output: output, type: "minecraft:crafting_shaped"})
-        event.remove({output: output, type: "minecraft:crafting_shapeless"})
+        removal.remove({output: output, type: "minecraft:crafting_shaped"})
+        removal.remove({output: output, type: "minecraft:crafting_shapeless"})
 
         // Add new Recipes
         kubejs.shaped(output, pattern, keys)
             .id(`the_winter_rescue:minecraft/crafting_shaped/change/${index}`)
     })
+    removal.flush()
 })
