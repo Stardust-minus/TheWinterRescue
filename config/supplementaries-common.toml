@@ -150,7 +150,7 @@
 	#Range: 0.0 ~ 10.0
 	red_merchant_spawn_multiplier = 0
 	#Disable startup messages and sanity check that the mod performs to inform of possible detected crashes that might occur due to issues
-	sanity_checks_messages = true
+	sanity_checks_messages = false
 
 [redstone]
 	wind_vane = true
