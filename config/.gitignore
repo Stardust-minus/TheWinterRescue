@@ -12,6 +12,7 @@
 !/ftbquests/**
 !/jade/jade.json
 !/.twrlastversion
+!canary.properties
 !charcoal_pit-common.toml
 !chorda-client.toml
 !create-client.toml
@@ -22,6 +23,7 @@
 !frostedheart-common.toml
 !immersiveengineering-client.toml
 !immersiveengineering-common.toml
+!lithium.properties
 !steampowered-common.toml
 !stone_age-common.toml
 !storagedrawers-client.toml
