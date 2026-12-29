@@ -1,4 +1,5 @@
 ServerEvents.recipes((event) => {
+    let removal = removeBatch(event)
     let { create } = event.recipes;
     let woods = [];
 
@@ -56,14 +57,14 @@ ServerEvents.recipes((event) => {
         } else if (name.indexOf("log") !== -1 || name.indexOf("stem") !== -1) {
             // 普通原木/菌核 -> 去皮 + 锯木机
             let rl = name.split(":");
-            event.remove({ output: rl[0] + ":stripped_" + rl[1], type: "create:cutting" });
+            removal.remove({ output: rl[0] + ":stripped_" + rl[1], type: "create:cutting" });
             create.cutting(rl[0] + ":stripped_" + rl[1], name);
             ieSawmill(name, "6x " + name.replace("_log", "").replace("_stem", "") + "_planks", rl[0] + ":stripped_" + rl[1]);
             ieSawmillStripped(rl[0] + ":stripped_" + rl[1], "6x " + name.replace("_log", "").replace("_stem", "") + "_planks");
         } else if (name.indexOf("wood") !== -1) {
             // 普通木头 -> 去皮 + 锯木机
             let rl = name.split(":");
-            event.remove({ output: rl[0] + ":stripped_" + rl[1], type: "create:cutting" });
+            removal.remove({ output: rl[0] + ":stripped_" + rl[1], type: "create:cutting" });
             create.cutting(rl[0] + ":stripped_" + rl[1], name);
             ieSawmill(name, "6x " + name.replace("_wood", "") + "_planks", rl[0] + ":stripped_" + rl[1]);
             ieSawmillStripped(rl[0] + ":stripped_" + rl[1], "6x " + name.replace("_wood", "") + "_planks");
@@ -72,13 +73,14 @@ ServerEvents.recipes((event) => {
 
     // 木板 -> 2x 台阶（切割）
     woods.forEach((wood) => {
-        event.remove({ output: wood + "_slab", type: 'minecraft:crafting_shaped' });
+        removal.remove({ output: wood + "_slab", type: 'minecraft:crafting_shaped' });
         create.cutting('2x ' + wood + "_slab", wood + "_planks");
     });
 
     // 防腐木 -> 2x 台阶（切割）
     Ingredient.of("#forge:treated_wood").getItemIds().forEach((wood) => {
-        event.remove({ output: wood.split(":")[0] + ":slab_" + wood.split(":")[1], type: 'minecraft:crafting_shaped' });
+        removal.remove({ output: wood.split(":")[0] + ":slab_" + wood.split(":")[1], type: 'minecraft:crafting_shaped' });
         create.cutting('2x ' + wood.split(":")[0] + ':slab_' + wood.split(":")[1], wood);
     });
+    removal.flush()
 });

@@ -1,9 +1,10 @@
 //priority = 800
 
 ServerEvents.recipes((event) => {
+    let removal = removeBatch(event)
 
 	global.DISABLED_ITEM.forEach((disabledItem) => {
-		event.remove({ output: disabledItem })
+		removal.remove({ output: disabledItem })
 	})
 
 	let workbench = [
@@ -35,7 +36,7 @@ ServerEvents.recipes((event) => {
         "minecraft:bread",
 	]
 	workbench.forEach((Item) => {
-		event.remove({ type: "minecraft:crafting_shaped", output: Item })
+		removal.remove({ type: "minecraft:crafting_shaped", output: Item })
 	})
 	let shapeless = [
 		"minecraft:ender_eye",
@@ -51,10 +52,10 @@ ServerEvents.recipes((event) => {
 		"#elevatorid:elevators"
 	]
 	shaped.forEach((Item) => {
-		event.remove({ type: "minecraft:crafting_shaped", output: Item })
+		removal.remove({ type: "minecraft:crafting_shaped", output: Item })
 	})
 	shapeless.forEach((Item) => {
-		event.remove({ type: "minecraft:crafting_shapeless", output: Item })
+		removal.remove({ type: "minecraft:crafting_shapeless", output: Item })
 	})
 	let smelting = [
 		"minecraft:iron_ingot",
@@ -62,11 +63,11 @@ ServerEvents.recipes((event) => {
 		"minecraft:air"
 	]
 	smelting.forEach((Item) => {
-		event.remove({ type: "minecraft:blasting", output: Item })
-		event.remove({ output: Item, type: "create:splashing"})
-		event.remove({ output: Item, type: "minecraft:smelting"})
+		removal.remove({ type: "minecraft:blasting", output: Item })
+		removal.remove({ output: Item, type: "create:splashing"})
+		removal.remove({ output: Item, type: "minecraft:smelting"})
 	})
-	event.remove({"id":"minecraft:brick"})
+	removal.remove({"id":"minecraft:brick"})
 
 	let blueprint = [
 		"immersiveengineering:circuit_board",
@@ -76,7 +77,7 @@ ServerEvents.recipes((event) => {
 		"immersiveengineering:graphite_electrode"
 	]
 	blueprint.forEach((Item) => {
-		event.remove({ type: "immersiveengineering:blueprint", output: Item })
+		removal.remove({ type: "immersiveengineering:blueprint", output: Item })
 	})
 
 	let createMillingAndCrushing = [
@@ -84,38 +85,38 @@ ServerEvents.recipes((event) => {
 		"create:wheat_flour"
 	]
 	createMillingAndCrushing.forEach((Item) => {
-		event.remove({ type: "create:milling", output: Item })
-		event.remove({ type: "create:crushing", output: Item })
+		removal.remove({ type: "create:milling", output: Item })
+		removal.remove({ type: "create:crushing", output: Item })
 	})
 
 	let recipesType = [
 		"create:pressing"
 	]
 	recipesType.forEach((type) => {
-		event.remove({ type: type })
+		removal.remove({ type: type })
 	})
 
 	// Remove by Types
-    event.remove({ type: "stone_age:flint_workbench"})
-	event.remove({ type: "immersiveengineering:turn_and_copy", output: "immersiveengineering:radiator" })
-	event.remove({ type: "immersiveengineering:turn_and_copy", output: "immersiveengineering:rs_engineering" })
-	event.remove({ type: "immersiveengineering:hammer_crushing" })
-	event.remove({ type: "immersiveengineering:generated_list" })
-	event.remove({ type: "immersiveengineering:cloche" })
-	event.remove({ type: "minecraft:crafting_shapeless", input: "immersiveengineering:hammer" })
-	event.remove({ type: "create:splashing", input: "minecraft:gravel" })
-	event.remove({ type: "create:splashing", input: "minecraft:red_sand" })
-	event.remove({ input: "notreepunching:plant_string" })
-	event.remove({ mod: "theoneprobe" })
-	event.remove({ mod: "steampowered" })
-	event.remove({ type: "immersiveengineering:crusher", input: "#forge:ores" })
-	event.remove({ type: "immersiveengineering:arc_furnace", input: "#forge:ores" })
-	event.remove({ input: "minecraft:sugar_cane", output: "minecraft:paper" })
-	event.remove({ input: "immersiveengineering:dust_wood", output: "minecraft:paper" })
-	event.remove({ output: "#minecraft:planks" })
-	event.remove({ output: "create:chromatic_compound" })
-	event.remove({ type: "minecraft:blasting", output: "immersiveengineering:ingot_hop_graphite" })
-	event.remove({ type: "minecraft:smelting", output: "immersiveengineering:ingot_hop_graphite" })
+    removal.remove({ type: "stone_age:flint_workbench"})
+	removal.remove({ type: "immersiveengineering:turn_and_copy", output: "immersiveengineering:radiator" })
+	removal.remove({ type: "immersiveengineering:turn_and_copy", output: "immersiveengineering:rs_engineering" })
+	removal.remove({ type: "immersiveengineering:hammer_crushing" })
+	removal.remove({ type: "immersiveengineering:generated_list" })
+	removal.remove({ type: "immersiveengineering:cloche" })
+	removal.remove({ type: "minecraft:crafting_shapeless", input: "immersiveengineering:hammer" })
+	removal.remove({ type: "create:splashing", input: "minecraft:gravel" })
+	removal.remove({ type: "create:splashing", input: "minecraft:red_sand" })
+	removal.remove({ input: "notreepunching:plant_string" })
+	removal.remove({ mod: "theoneprobe" })
+	removal.remove({ mod: "steampowered" })
+	removal.remove({ type: "immersiveengineering:crusher", input: "#forge:ores" })
+	removal.remove({ type: "immersiveengineering:arc_furnace", input: "#forge:ores" })
+	removal.remove({ input: "minecraft:sugar_cane", output: "minecraft:paper" })
+	removal.remove({ input: "immersiveengineering:dust_wood", output: "minecraft:paper" })
+	removal.remove({ output: "#minecraft:planks" })
+	removal.remove({ output: "create:chromatic_compound" })
+	removal.remove({ type: "minecraft:blasting", output: "immersiveengineering:ingot_hop_graphite" })
+	removal.remove({ type: "minecraft:smelting", output: "immersiveengineering:ingot_hop_graphite" })
 
 	let recipeID = [
 		"minecraft:bucket",
@@ -172,7 +173,7 @@ ServerEvents.recipes((event) => {
 		"create:crafting/kinetics/white_seat"
 	]
 	recipeID.forEach((Item) => {
-		event.remove({ id: Item })
+		removal.remove({ id: Item })
 	})
 
 	let removeOnly = [
@@ -198,7 +199,7 @@ ServerEvents.recipes((event) => {
 		'create:sail_frame'
 	]
 	removeOnly.forEach((removeItem) => {
-		event.remove({ output: removeItem })
+		removal.remove({ output: removeItem })
 	})
 
 	let inputItem = [
@@ -206,6 +207,7 @@ ServerEvents.recipes((event) => {
         "stone_age:raw_bread",
 	]
     inputItem.forEach((removeItem) => {
-        event.remove({ input : removeItem })
+        removal.remove({ input : removeItem })
     })
+    removal.flush()
 })
