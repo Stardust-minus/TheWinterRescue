@@ -1,7 +1,7 @@
 # 冬季救援 0.7.0 社区修改版：更新说明
 
 基于 [TeamMoeg 的《冬季救援》](https://github.com/TeamMoegMC/TheWinterRescue) 0.7.0 开发版。
-这是非官方修改版，和 TeamMoeg 无关。**遇到问题请到本仓库反馈，不要去打扰原作者。**
+这是非官方修改版，和 TeamMoeg 无关。**遇到问题请到 [TWRNative 的 Issues](https://github.com/Stardust-minus/TWRNative/issues) 反馈，不要去打扰原作者。**
 
 源码：[整合包](https://github.com/Stardust-minus/TheWinterRescue)、[FrostedHeart](https://github.com/Stardust-minus/FrostedHeart)、[TWR Native](https://github.com/Stardust-minus/TWRNative)。
 
@@ -32,7 +32,7 @@
 - 剧情选择时可以聊天；营养值改用横条显示；测温时暂停暴风雪提醒。
 - 补充了几处任务说明，剧情日志的默认按键更正为 J。
 
-矿脉和新的勘探工具是上游当天刚加的，作者还没有在游戏里完整试过，遇到怪事请反馈。
+矿脉和新的勘探工具是上游当天刚加的。我们在无头客户端里试过生成和指路，都正常；城镇开采矿脉还没有试过。
 
 ## 0.7.0-fork.1
 
