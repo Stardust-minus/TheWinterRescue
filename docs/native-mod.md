@@ -46,4 +46,10 @@ TWR Native 是单独的仓库，建议和本仓库放在同一个目录下，文
 
 改了数据文件要重新编译模组。临时试数值，可以在存档的 `datapacks/` 里放数据包，再执行 `/reload`；要盖过模组自带的内容，需用 `/datapack enable <名字> last` 放到最后。
 
-合并上游时，`kubejs/` 下的改动会显示为冲突（这边已删除）。这些改动要手动搬到 TWRNative，不能直接丢掉。
+合并别的分支或上游时，`kubejs/` 下的改动会显示为冲突（这边已删除）。这些改动要先搬到 TWRNative，再按“删除”解决冲突，不能直接丢掉。
+
+| 已合并、内容也已搬到 TWRNative 的分支 | 整合包提交 | TWRNative 提交 |
+|---|---|---|
+| `fix/reported-issues` | `62cb7964` | `b244553` |
+
+`perf/kubejs-hotpath` 只是让 KubeJS 脚本跑得更快，生效的配方不变。用了 TWR Native 就不需要它，不用搬，合并时冲突直接按“删除”解决。
