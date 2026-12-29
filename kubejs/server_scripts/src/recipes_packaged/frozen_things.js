@@ -22,5 +22,7 @@ ServerEvents.recipes((event) => {
     thaw.forEach(([input, output]) => {
         minecraft.smoking(output, input)
         minecraft.campfire_cooking(output, input)
+        // 猛犸、剑齿虎、披毛犀的战利品表对着火的尸体套用 furnace_smelt，没有熔炉配方就会掉落冻肉
+        minecraft.smelting(output, input)
     })
 })
