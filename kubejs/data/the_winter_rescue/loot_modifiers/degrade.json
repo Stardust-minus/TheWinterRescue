@@ -35,7 +35,7 @@
       "from": {
         "tag": "forge:nuggets/tin"
       },
-      "to": "frostedheart:rusted_tin_nugget"
+      "to": "frostedheart:gray_tin_nugget"
     }
   ],
   "conditions": [
